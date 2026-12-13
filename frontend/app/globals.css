@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --accent: #00a874;
+  --accent-soft: #e6f7f1;
+  --accent-foreground: #ffffff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --code-bg: #f6f7f8;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.06);
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111114;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --accent: #00e599;
+  --accent-soft: #06281d;
+  --accent-foreground: #04120c;
+  --danger: #f87171;
+  --danger-soft: #2a1212;
+  --warn: #fbbf24;
+  --warn-soft: #2a2008;
+  --code-bg: #0d0d10;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-code: var(--code-bg);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --shadow-card: var(--shadow);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shiki dual-theme (CSS variables mode) */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+.shiki {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* Markdown content */
+.prose-bd {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.prose-bd > :first-child {
+  margin-top: 0;
+}
+.prose-bd > :last-child {
+  margin-bottom: 0;
+}
+.prose-bd p,
+.prose-bd ul,
+.prose-bd ol,
+.prose-bd pre,
+.prose-bd blockquote {
+  margin: 0.75rem 0;
+}
+.prose-bd ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.prose-bd ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.prose-bd li {
+  margin: 0.2rem 0;
+}
+.prose-bd h1,
+.prose-bd h2,
+.prose-bd h3 {
+  font-weight: 600;
+  margin: 1.2rem 0 0.5rem;
+  line-height: 1.3;
+}
+.prose-bd h1 {
+  font-size: 1.25rem;
+}
+.prose-bd h2 {
+  font-size: 1.1rem;
+}
+.prose-bd h3 {
+  font-size: 1rem;
+}
+.prose-bd a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-bd blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 0.9rem;
+  color: var(--muted-foreground);
+}
+.prose-bd code:not(pre code) {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.prose-bd table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.prose-bd .table-wrap {
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.prose-bd th,
+.prose-bd td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.prose-bd th {
+  background: var(--muted);
+  font-weight: 600;
+}
+.prose-bd tr:last-child td {
+  border-bottom: 0;
+}
+
+@keyframes bd-pulse-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.bd-dot {
+  animation: bd-pulse-dot 1.2s infinite ease-in-out;
+}
+
+@keyframes bd-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.bd-fade-in {
+  animation: bd-fade-in 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-dot,
+  .bd-fade-in {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
